@@ -30,39 +30,6 @@ public class MainActivity extends AppCompatActivity {
     private Button Two;
     private Button divButton;
     char c;
-    double a;
-    boolean textcheck;
-    private void chooseOperator(char operator) {
-        String input = Textbox.getText().toString();
-
-        if (input.isEmpty()) {
-            return;
-        }
-
-        double current = Double.parseDouble(input);
-
-        if (c != '\0') {
-            switch (c) {
-                case '+': a += current; break;
-                case '-': a -= current; break;
-                case '*': a *= current; break;
-                case '/':
-                    if (current == 0) {
-                        Textbox.setText("Can't divide by 0");
-                        c = '\0';
-                        return;
-                    }
-                    a /= current;
-                    break;
-            }
-        } else {
-            a = current;
-        }
-
-        c = operator;
-        Textbox.setText("");
-        textcheck = false;
-    }
 
 
 
@@ -93,163 +60,92 @@ public class MainActivity extends AppCompatActivity {
         Zero.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (textcheck) {
-                    Textbox.setText("");
-                    textcheck = false;
-                }
                 Textbox.append("0");
             }
         });
         One.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (textcheck) {
-                    Textbox.setText("");
-                    textcheck = false;
-                }
                 Textbox.append("1");
             }
         });
         Two.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (textcheck) {
-                    Textbox.setText("");
-                    textcheck = false;
-                }
                 Textbox.append("2");
             }
         });
         Three.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (textcheck) {
-                    Textbox.setText("");
-                    textcheck = false;
-                }
                 Textbox.append("3");
             }
         });
         Four.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (textcheck) {
-                    Textbox.setText("");
-                    textcheck = false;
-                }
                 Textbox.append("4");
             }
         });
         Five.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (textcheck) {
-                    Textbox.setText("");
-                    textcheck = false;
-                }
                 Textbox.append("5");
             }
         });
         Six.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (textcheck) {
-                    Textbox.setText("");
-                    textcheck = false;
-                }
                 Textbox.append("6");
             }
         });
         Seven.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (textcheck) {
-                    Textbox.setText("");
-                    textcheck = false;
-                }
                 Textbox.append("7");
             }
         });
         Eight.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (textcheck) {
-                    Textbox.setText("");
-                    textcheck = false;
-                }
                 Textbox.append("8");
             }
         });
         Nine.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                if (textcheck) {
-                    Textbox.setText("");
-                    textcheck = false;
-                }
                 Textbox.append("9");
-
             }
         });
         plusButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                chooseOperator('+');
             }
         });
         mulButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                chooseOperator('*');
             }
         });
         minusButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                chooseOperator('-');
             }
         });
         divButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                chooseOperator('/');
             }
         });
         equalButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                String input = Textbox.getText().toString();
-
-                if (input.isEmpty() || c == '\0') {
-                    return;
-                }
-
-                double current = Double.parseDouble(input);
-
                 switch (c) {
-                    case '+': a += current; break;
-                    case '-': a -= current; break;
-                    case '*': a *= current; break;
                     case '/':
-                        if (current == 0) {
-                            Textbox.setText("Can't divide by 0");
-                            c = '\0';
-                            return;
                         }
-                        a /= current;
                         break;
                 }
-
-                Textbox.setText(String.valueOf(a));
-                c = '\0';
-                textcheck = true;
             }
-        });
-        clearButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                Textbox.setText("");
-
             }
         });
 
